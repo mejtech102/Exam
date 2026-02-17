@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+    <script src="water-pool.js"></script>
+    <script src="gltf-animations.js"></script>
+</head>
+<body>
+    <a-scene
+        renderer="antialias: false; powerPreference: high-performance; precision: mediump;"
+        vr-mode-ui="enabled: true"
+        device-orientation-permission-ui="enabled: true"
+        loading-screen="enabled: true; dotsColor: #ffffff; backgroundColor: #111111">
+
+        <!-- Preload assets for faster, smoother loading -->
+        <a-assets timeout="60000">
+            <!-- Textures -->
+            <img id="tex-floor" src="Textures/floor.jpg.jpeg" />
+            <img id="tex-sky" src="Textures/sky.jpg.jpg" />
+
+            <!-- Models -->
+            <a-asset-item id="mdl-house" src="model.glb"></a-asset-item>
+            <a-asset-item id="mdl-cars" src="cars.glb"></a-asset-item>
+            <a-asset-item id="mdl-human" src="human.glb"></a-asset-item>
+            <a-asset-item id="mdl-people" src="people.glb"></a-asset-item>
+            <a-asset-item id="mdl-lights" src="lights.glb"></a-asset-item>
+            <a-asset-item id="mdl-puppy" src="puppy.glb"></a-asset-item>
+            <a-asset-item id="mdl-tree" src="tree.glb"></a-asset-item>
+        </a-assets>
+        <!-- Lighting so the plane is visible -->
+        <a-entity light="type: ambient; intensity: 0.6"></a-entity>
+        <!-- Shadows are expensive; disabled for faster performance -->
+        <a-entity light="type: directional; intensity: 0.8; position: 2 5 3"></a-entity>
+
+        <!-- Floor plane with texture -->
+        <a-plane
+            class="ground"
+            src="#tex-floor"
+            rotation="-90 0 0"
+            width="50"
+            height="50"
+            position="0 0 0"
+            material="repeat: 12 12; roughness: 1; metalness: 0"
+            texture-quality="anisotropy: 8">
+        </a-plane>
+
+        <!-- House model on the floor -->
+        <a-entity
+            gltf-model="#mdl-house"
+            position="0 0 0"
+            scale="1 1 1"
+            rotation="0 0 0">
+        </a-entity>
+
+        <!-- 1. Car model at left side of house (aligned to sit on floor plane) -->
+        <a-entity
+            gltf-model="#mdl-cars"
+            position="-12 0.05 0"
+            scale="0.35 0.35 0.35"
+            rotation="0 0 0">
+        </a-entity>
+
+        <!-- 2a. Human model in front of house (animated, original position) -->
+        <a-entity
+            gltf-model="#mdl-human"
+            position="0 0.05 8"
+            scale="1 1 1"
+            rotation="0 0 0"
+            gltf-animation="clip: *; loop: repeat; timeScale: 1">
+        </a-entity>
+
+        <!-- 2b. People model in front of house (animated, far away) -->
+        <a-entity
+            gltf-model="#mdl-people"
+            position="0 0.05 18"
+            scale="1 1 1"
+            rotation="0 0 0"
+            gltf-animation="clip: *; loop: repeat; timeScale: 1">
+        </a-entity>
+
+        <!-- 3. Lights duplicated 10 times - evenly spaced and aligned, further from house, on plane -->
+        <!-- Back of house (negative Z) - 3 lights evenly spaced -->
+        <a-entity gltf-model="#mdl-lights" position="-8 0 -18" scale="0.5 0.5 0.5" rotation="0 0 0"></a-entity>
+        <a-entity gltf-model="#mdl-lights" position="0 0 -18" scale="0.5 0.5 0.5" rotation="0 0 0"></a-entity>
+        <a-entity gltf-model="#mdl-lights" position="8 0 -18" scale="0.5 0.5 0.5" rotation="0 0 0"></a-entity>
+        <!-- Left side of house (negative X) - 2 lights evenly spaced -->
+        <a-entity gltf-model="#mdl-lights" position="-18 0 -6" scale="0.5 0.5 0.5" rotation="0 0 0"></a-entity>
+        <a-entity gltf-model="#mdl-lights" position="-18 0 6" scale="0.5 0.5 0.5" rotation="0 0 0"></a-entity>
+        <!-- Right side of house (positive X) - 2 lights evenly spaced, moved away from pool -->
+        <a-entity gltf-model="#mdl-lights" position="18 0 -6" scale="0.5 0.5 0.5" rotation="0 0 0"></a-entity>
+        <a-entity gltf-model="#mdl-lights" position="18 0 10" scale="0.5 0.5 0.5" rotation="0 0 0"></a-entity>
+        <!-- Front of house (positive Z) - 3 lights evenly spaced -->
+        <a-entity gltf-model="#mdl-lights" position="-8 0 18" scale="0.5 0.5 0.5" rotation="0 0 0"></a-entity>
+        <a-entity gltf-model="#mdl-lights" position="0 0 18" scale="0.5 0.5 0.5" rotation="0 0 0"></a-entity>
+        <a-entity gltf-model="#mdl-lights" position="8 0 18" scale="0.5 0.5 0.5" rotation="0 0 0"></a-entity>
+
+        <!-- 4. Puppy around swimming pool (animated) - single instance, moved back from pool -->
+        <a-entity
+            gltf-model="#mdl-puppy"
+            position="18 0.1 -3"
+            scale="0.4 0.4 0.4"
+            rotation="0 0 0"
+            gltf-animation="clip: *; loop: repeat; timeScale: 1">
+        </a-entity>
+
+        <!-- 5. Trees for beautification - positioned around house perimeter, not overlapping -->
+        <!-- Back of house (negative Z) - moved forward and positioned on plane -->
+        <a-entity gltf-model="#mdl-tree" position="-8 0 -18" scale="0.03 0.03 0.03" rotation="0 0 0"></a-entity>
+        <a-entity gltf-model="#mdl-tree" position="0 0 -18" scale="0.035 0.035 0.035" rotation="0 0 0"></a-entity>
+        <a-entity gltf-model="#mdl-tree" position="8 0 -18" scale="0.03 0.03 0.03" rotation="0 0 0"></a-entity>
+        <!-- Left end of plane (negative X) - moved further from house -->
+        <a-entity gltf-model="#mdl-tree" position="-24 -0.5 -8" scale="0.03 0.03 0.03" rotation="0 0 0"></a-entity>
+        <a-entity gltf-model="#mdl-tree" position="-24 -0.5 0" scale="0.035 0.035 0.035" rotation="0 0 0"></a-entity>
+        <a-entity gltf-model="#mdl-tree" position="-24 -0.5 8" scale="0.03 0.03 0.03" rotation="0 0 0"></a-entity>
+        <!-- Right end of plane (positive X) - adjusted Y to sit on plane -->
+        <a-entity gltf-model="#mdl-tree" position="22 -0.5 -8" scale="0.03 0.03 0.03" rotation="0 0 0"></a-entity>
+        <a-entity gltf-model="#mdl-tree" position="22 -0.5 0" scale="0.032 0.032 0.032" rotation="0 0 0"></a-entity>
+        <!-- Front of house, at end of plane (positive Z) - spread further apart and from house -->
+        <a-entity gltf-model="#mdl-tree" position="-15 -0.5 22" scale="0.03 0.03 0.03" rotation="0 0 0"></a-entity>
+        <a-entity gltf-model="#mdl-tree" position="15 -0.5 22" scale="0.035 0.035 0.035" rotation="0 0 0"></a-entity>
+
+        <!-- Swimming pool: right side of house, clear of house (further right + back) -->
+        <a-entity position="18 0 2" rotation="0 0 0">
+            <!-- Pool floor -->
+            <a-plane
+                geometry="primitive: plane; width: 4; height: 4; widthSegments: 1; heightSegments: 1"
+                material="color: #1a3a4a; roughness: 0.9; metalness: 0.1"
+                rotation="-90 0 0"
+                position="0 0 0">
+            </a-plane>
+            <!-- Pool walls -->
+            <a-box position="0 0.2 2"   width="4.2" height="0.4" depth="0.2" material="color: #9e9e9e; roughness: 0.8"></a-box>
+            <a-box position="0 0.2 -2"  width="4.2" height="0.4" depth="0.2" material="color: #9e9e9e; roughness: 0.8"></a-box>
+            <a-box position="-2 0.2 0" width="0.2" height="0.4" depth="4.2"  material="color: #9e9e9e; roughness: 0.8"></a-box>
+            <a-box position="2 0.2 0"  width="0.2" height="0.4" depth="4.2"  material="color: #9e9e9e; roughness: 0.8"></a-box>
+            <!-- Animated water surface (wave component) -->
+            <a-entity
+                geometry="primitive: plane; width: 4; height: 4; widthSegments: 16; heightSegments: 16"
+                material="color: #1e88c7; opacity: 0.85; transparent: true; roughness: 0.2; metalness: 0.1"
+                rotation="-90 0 0"
+                position="0 0.18 0"
+                water-wave="amplitude: 0.035; speed: 1.2; scale: 2; maxFps: 30">
+            </a-entity>
+
+            <!-- Floating pool objects (bobbing and drifting) -->
+            <a-entity position="-1 0.12 0.5" float-bob="bobHeight: 0.025; phase: 0">
+                <a-sphere radius="0.2" material="color: #e53935" segments-width="16" segments-height="12"></a-sphere>
+            </a-entity>
+            <a-entity position="1.2 0.11 -0.3" float-bob="bobHeight: 0.03; phase: 2">
+                <a-sphere radius="0.18" material="color: #43a047" segments-width="16" segments-height="12"></a-sphere>
+            </a-entity>
+            <a-entity position="0.3 0.1 -0.8" float-bob="bobHeight: 0.02; phase: 4; driftRadius: 0.5">
+                <a-torus radius="0.35" radius-tubular="0.06" material="color: #fb8c00" segments-radial="24" segments-tubular="12"></a-torus>
+            </a-entity>
+            <a-entity position="-1.1 0.1 1" float-bob="bobHeight: 0.028; phase: 1; driftRadius: 0.4">
+                <a-sphere radius="0.15" material="color: #1e88e5" segments-width="16" segments-height="12"></a-sphere>
+            </a-entity>
+            <a-entity position="1.5 0.09 0.6" float-bob="bobHeight: 0.022; phase: 3; driftSpeed: 0.00012">
+                <a-cylinder radius="0.12" height="0.25" material="color: #8e24aa" segments-radial="16"></a-cylinder>
+            </a-entity>
+        </a-entity>
+
+        <!-- Sky with texture -->
+        <a-sky src="#tex-sky" texture-quality="anisotropy: 4"></a-sky>
+
+        <!-- Intuitive controls: camera rig + VR controller lasers + desktop reticle -->
+        <a-entity id="rig" position="5 0 25">
+            <a-entity
+                id="camera"
+                camera
+                position="0 1.6 0"
+                look-controls="pointerLockEnabled: true"
+                wasd-controls="acceleration: 40">
+                <a-cursor
+                    raycaster="objects: .clickable"
+                    material="color: #ffffff; shader: flat; opacity: 0.9"
+                    geometry="primitive: ring; radiusInner: 0.01; radiusOuter: 0.016">
+                </a-cursor>
+            </a-entity>
+
+            <!-- VR hand rays for interaction -->
+            <a-entity laser-controls="hand: left" raycaster="objects: .clickable; far: 30"></a-entity>
+            <a-entity laser-controls="hand: right" raycaster="objects: .clickable; far: 30"></a-entity>
+        </a-entity>
+    </a-scene>
+</body>
+</html>
